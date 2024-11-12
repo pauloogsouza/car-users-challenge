@@ -107,7 +107,8 @@ Caso seja desejado executar a aplicação direto pela IDE, basta ir nos módulos
 ser executado primeiro.
 
 ## Acessando a Aplicação
-**TODO**
+O swagger da aplicação pode ser acessado através da rota do gateway, através desse [link](http://localhost:8080/swagger-ui/index.html).
+Neste, além da documentação das API's, também podem ser realizadas as chamadas dos endpoints disponíveis da aplicação.
 
 ## Estórias de Usuário
 1. Eu, como usuário, quero que a estrutura inicial do projeto contenha no mínimo Java 8, servidor web embutido, 
