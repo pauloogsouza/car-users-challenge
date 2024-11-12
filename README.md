@@ -114,23 +114,26 @@ ser executado primeiro.
    banco de dados em memória e framework Spring com JPA/Hibernate.
 
 
-2. Eu, como usuário, quero que sejam criadas duas entidades, quais sejam "user" e "car", que devem representar, 
+2. Eu, como usuário, quero que o projeto tenha integração CI/CD com pipelines do GitLab.
+
+
+3. Eu, como usuário, quero que sejam criadas duas entidades, quais sejam "user" e "car", que devem representar, 
    respectivamente, os usuários e carros do sistema.
 
 
-3. Eu, como usuário, quero que sejam criadas rotas não autenticadas, para realizar certas operações no sistema.
+4. Eu, como usuário, quero que sejam criadas rotas não autenticadas, para realizar certas operações no sistema.
 
 
-4. Eu, como usuário, quero que sejam criadas rotas autenticadas, para realizar certas operações no sistema.
+5. Eu, como usuário, quero que sejam criadas rotas autenticadas, para realizar certas operações no sistema.
 
 
-5. Eu, como usuário, quero que exista uma rota para dar upload da fotografia do usuário e do carro.
+6. Eu, como usuário, quero que exista uma rota para dar upload da fotografia do usuário e do carro.
 
 
-6. Eu, como usuário, quero que os endpoints sejam documentos via Swagger.
+7. Eu, como usuário, quero que os endpoints sejam documentos via Swagger.
 
 
-7. Eu, como usuário, quero que sejam realizadas regra de negócios que definem como vai ser retornada a lista de usuários 
+8. Eu, como usuário, quero que sejam realizadas regra de negócios que definem como vai ser retornada a lista de usuários 
 e seus respectivos carros.
 
 ## Solução

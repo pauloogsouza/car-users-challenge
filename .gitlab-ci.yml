@@ -1,0 +1,5 @@
+include:
+  - project: pogsz/ci-files
+    ref: master
+    file:
+      - .ci/gradle.yml
