@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>| %boldGreen(%d{yyyy-MM-dd}) | %boldGreen(%d{HH:mm:ss}) | %boldMagenta([%thread]) | %highlight(%level) | %boldYellow(%logger{25}) | %boldBlue(%m%n)</pattern>
+            <charset>utf8</charset>
+        </encoder>
+    </appender>
+
+    <root level="DEBUG">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>

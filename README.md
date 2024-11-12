@@ -1,0 +1,150 @@
+# Car Users
+API RESTful de criação de usuários e carros com login.
+
+## Índice
+* [Introdução](#introdução)
+    * [Tecnologias](#tecnologias)
+    * [IDE](#ide)
+* [Estrutura](#estrutura)
+    * [Core](#core)
+    * [Gateway](#gateway)
+    * [Service-Discovery](#service-discovery)
+    * [Testes](#testes)
+* [Guia de Instalação](#guia-de-instalação)
+* [Executando a Aplicação](#executando-a-aplicação)
+* [Acessando a Aplicação](#acessando-a-aplicação)
+* [Estórias de Usuário](#estórias-de-usuário)
+* [Solução](#solução)
+* [Licença](#licença)
+
+## Introdução
+A aplicação visa registrar endpoints REST com operações CRUD em torno de usuários e carros de usuário.
+
+O projeto contém três módulos, quais sejam: [Core], [Gateway] e [Service-Discovery].
+
+### Tecnologias
+* Spring Boot
+* Banco H2
+* Gradle
+* Eureka
+* Spring Cloud Gateway
+* Swagger
+* JUnit
+
+A aplicação roda sob o framework **Spring Boot**, se conecta em banco **H2** em memória, utiliza a ferramenta de 
+compilação **Gradle** para fazer o build da aplicação e gerenciamento das dependências, **Eureka** como service 
+discovery para facilitar a comunicação entre micro-serviços e balanceamento de carga, **Spring Cloud Gateway** que atua 
+como ponto de entrada para todas as requisições de modo a simplificar a gestão de tráfego, **Swagger** como documentação 
+online e testes das APIs do projeto e o **JUnit**, biblioteca que auxilia no desenvolvimento de testes.
+
+### IDE
+É aconselhado utilizar o **[IntelliJ IDEA]** como ferramenta de desenvolvimento de software, haja vista o projeto ter
+sido desenvolvido neste.
+
+## Estrutura
+A aplicação é dividida em três módulos, com responsabilidades distintas. São eles: **core**, **gateway** e 
+**service-discovery**.
+\
+\
+A responsabilidade de cada módulo vai ser especificada nos tópicos relacionados a eles.
+
+### Core
+O módulo [core] contém todas as API's relacionadas a regra de negócio da aplicação, que se envolve entre operações com 
+usuários e carros. Neste que está contido as entidades e o banco de dados.
+
+### Gateway
+O módulo [gateway] é a porta de entrada de todas as requisições, sendo a única porta exposta publicamente, responsável
+por distribuir as chamadas entre os micro-serviços e realizar o balanceamento de cargas.
+
+### Service-Discovery
+O módulo [service-discovery] permite que serviços se registrem e descubram uns aos outros dinamicamente, 
+facilitando a comunicação e o balanceamento de carga.
+
+### Testes
+No módulo [core] está contido todos os testes da aplicação.
+\
+\
+Ao iniciar os testes, é levantado um banco **H2** em memória e iniciado os scripts SQL referentes ao teste em questão
+para popular o banco e, ao encerrar os testes, também é executado um script para limpar o banco, para garantir
+que não influencie os testes seguintes.
+
+## Guia de Instalação
+Este tópico é destinado a explicar o passo a passo necessário para obter, compilar e rodar a aplicação utilizando
+a IDE [IntelliJ IDEA]. O projeto utiliza **Java 21**.
+
+1. É necessário clonar o projeto na sua máquina, vá para o local que deseja armazenar
+   o projeto, e digite o seguinte comando:
+
+```zsh
+git clone https://gitlab.com/pogsz/car-users-challenge.git
+```
+
+2. Após ter o projeto clonado, basta abrir a partir do arquivo de [build] do projeto, seguindo o seguinte caminho
+   no [IntelliJ IDEA]: **File > New > Project from Existing Sources**, e escolher o arquivo **build.gradle.kts**.
+   As dependências vão começar a ser baixadas e o projeto vai ser buildado e indexado.
+
+
+3. Finalizando, agora é necessário verificar se a versão do Java selecionada é a correta para o projeto, para isso
+   é necessário verificar em dois lugares, primeiro em **File > Project Structure (Ctrl+Alt+Shift+S)**,
+   e alterar a versão (SDK) e o nível da linguagem para o desejado, no caso do projeto é a 21. \
+   O segundo lugar é **File > Settings(Ctrl+Alt+S) > Build, Execution, Deployment > Build Tools > Gradle**,  
+   e alterar o _Gradle JVM_ para a versão do Java do projeto (21).
+
+## Executando a Aplicação
+Foi criada uma task _Gradle_ de modo a facilitar a execução da aplicação em modo de desenvolvimento, somente é
+necessário ter certeza que o ambiente local está com o Java na versão 21. Basta executar o seguinte
+comando no terminal:
+
+```zsh
+./gradlew startStack
+```
+
+Também é possível executar a task no menu do _Gradle_ disponível na [IntelliJ IDEA], basta seguir o caminho
+**car-users > Tasks > build > startStack**.
+
+Caso seja desejado executar a aplicação direto pela IDE, basta ir nos módulos **core**, **gateway** e
+**service-discovery** e iniciar classe executável do Spring Boot em cada um, devendo o **service-discovery**
+ser executado primeiro.
+
+## Acessando a Aplicação
+**TODO**
+
+## Estórias de Usuário
+1. Eu, como usuário, quero que a estrutura inicial do projeto contenha no mínimo Java 8, servidor web embutido, 
+   banco de dados em memória e framework Spring com JPA/Hibernate.
+
+
+2. Eu, como usuário, quero que sejam criadas duas entidades, quais sejam "user" e "car", que devem representar, 
+   respectivamente, os usuários e carros do sistema.
+
+
+3. Eu, como usuário, quero que sejam criadas rotas não autenticadas, para realizar certas operações no sistema.
+
+
+4. Eu, como usuário, quero que sejam criadas rotas autenticadas, para realizar certas operações no sistema.
+
+
+5. Eu, como usuário, quero que exista uma rota para dar upload da fotografia do usuário e do carro.
+
+
+6. Eu, como usuário, quero que os endpoints sejam documentos via Swagger.
+
+
+7. Eu, como usuário, quero que sejam realizadas regra de negócios que definem como vai ser retornada a lista de usuários 
+e seus respectivos carros.
+
+## Solução
+**TODO**
+
+## Licença
+Todos os arquivos neste repositório são disponibilizados sob a [Licença Apache Versão 2.0].  
+\
+O projeto utiliza bibliotecas terceiras publicadas mediante diversas licenças. Ao utilizá-lo, você
+se compromete e aceita os termos deles e suas respectivas condições.
+
+[IntelliJ IDEA]: https://www.jetbrains.com/idea/download
+[build]: ./build.gradle.kts
+[core]: ./core/src
+[gateway]: ./gateway/src
+[service-discovery]: ./service-discovery/src
+[Licença Apache Versão 2.0]: https://www.apache.org/licenses/LICENSE-2.0
