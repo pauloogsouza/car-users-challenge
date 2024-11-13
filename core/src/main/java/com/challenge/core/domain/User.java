@@ -2,11 +2,13 @@ package com.challenge.core.domain;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,33 +17,35 @@ import java.util.Objects;
 @Getter
 @Setter
 @RequiredArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "users")
-public class User {
+public class User implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "_id")
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "_first_name", nullable = false)
     private String firstName;
 
-    @Column(nullable = false)
+    @Column(name = "_last_name", nullable = false)
     private String lastName;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "_email", nullable = false, unique = true)
     private String email;
 
-    @Column(nullable = false)
+    @Column(name = "_birthday", nullable = false)
     private LocalDate birthday;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "_login", nullable = false, unique = true)
     private String login;
 
-    @Column(nullable = false)
+    @Column(name = "_password", nullable = false)
     private String password;
 
-    @Column(nullable = false)
+    @Column(name = "_phone", nullable = false)
     private String phone;
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)

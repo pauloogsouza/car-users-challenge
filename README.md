@@ -137,6 +137,10 @@ Neste, além da documentação das API's, também podem ser realizadas as chamad
 8. Eu, como usuário, quero que sejam realizadas regra de negócios que definem como vai ser retornada a lista de usuários 
 e seus respectivos carros.
 
+
+9. Eu, como usuário, quero que a aplicação tenha segurança implementada, de modo que o usuário necessite se autenticar
+   para acessar determinados serviços.
+
 ## Solução
 **TODO**
 

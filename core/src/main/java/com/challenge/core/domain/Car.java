@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.hibernate.proxy.HibernateProxy;
 
+import java.io.Serializable;
 import java.util.Objects;
 
 @Getter
@@ -14,26 +15,27 @@ import java.util.Objects;
 @RequiredArgsConstructor
 @Entity
 @Table(name = "cars")
-public class Car {
+public class Car implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "_id")
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "_year", nullable = false)
     private Integer year;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "_license_plate", nullable = false, unique = true)
     private String licensePlate;
 
-    @Column(nullable = false)
+    @Column(name = "_model", nullable = false)
     private String model;
 
-    @Column(nullable = false)
+    @Column(name = "_color", nullable = false)
     private String color;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "_user_id", nullable = false)
     @JsonBackReference
     private User user;
 

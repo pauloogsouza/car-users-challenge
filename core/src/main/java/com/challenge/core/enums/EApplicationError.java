@@ -1,0 +1,26 @@
+package com.challenge.core.enums;
+
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+
+@Getter
+@RequiredArgsConstructor(access = AccessLevel.PRIVATE)
+public enum EApplicationError {
+
+    INVALID_USERNAME_PASSWORD("Invalid login or password", 1, HttpStatus.BAD_REQUEST),
+    EMAIL_ALREADY_EXISTS("Email already exists", 2, HttpStatus.CONFLICT),
+    LOGIN_ALREADY_EXISTS("Login already exists", 3, HttpStatus.CONFLICT),
+    INVALID_FIELDS("Invalid fields", 4, HttpStatus.BAD_REQUEST),
+    MISSING_FIELDS("Missing fields", 5, HttpStatus.BAD_REQUEST),
+    TOKEN_NOT_SENT("Unauthorized", 6, HttpStatus.UNAUTHORIZED),
+    TOKEN_EXPIRED("Unauthorized - invalid session", 7, HttpStatus.UNAUTHORIZED),
+    LICENSE_PLATE_ALREADY_EXISTS("License plate already exists", 8, HttpStatus.CONFLICT);
+
+    private final String message;
+
+    private final Integer errorCode;
+
+    private final HttpStatus status;
+}
