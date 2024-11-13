@@ -10,6 +10,7 @@ import org.hibernate.proxy.HibernateProxy;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -48,9 +49,29 @@ public class User implements Serializable {
     @Column(name = "_phone", nullable = false)
     private String phone;
 
+    @Column(name = "_created_at", nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "_last_login")
+    private LocalDateTime lastLogin;
+
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<Car> cars = new ArrayList<>();
+
+    public User(User that) {
+        this.id = that.id;
+        this.firstName = that.firstName;
+        this.lastName = that.lastName;
+        this.email = that.email;
+        this.birthday = that.birthday;
+        this.login = that.login;
+        this.password = that.password;
+        this.phone = that.phone;
+        this.createdAt = that.createdAt;
+        this.lastLogin = that.lastLogin;
+        this.cars = that.cars;
+    }
 
     @Override
     public final boolean equals(Object o) {
@@ -70,5 +91,10 @@ public class User implements Serializable {
     public final int hashCode() {
         return this instanceof HibernateProxy p ?
                 p.getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
+    }
+
+    @PrePersist
+    private void prePersist() {
+        this.createdAt = LocalDateTime.now();
     }
 }

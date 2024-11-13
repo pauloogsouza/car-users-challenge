@@ -16,7 +16,9 @@ public enum EApplicationError {
     MISSING_FIELDS("Missing fields", 5, HttpStatus.BAD_REQUEST),
     TOKEN_NOT_SENT("Unauthorized", 6, HttpStatus.UNAUTHORIZED),
     TOKEN_EXPIRED("Unauthorized - invalid session", 7, HttpStatus.UNAUTHORIZED),
-    LICENSE_PLATE_ALREADY_EXISTS("License plate already exists", 8, HttpStatus.CONFLICT);
+    LICENSE_PLATE_ALREADY_EXISTS("License plate already exists", 8, HttpStatus.CONFLICT),
+    INVALID_TOKEN("Unauthorized - invalid token", 9, HttpStatus.UNAUTHORIZED),
+    USER_NOT_FOUND("User not found", 10, HttpStatus.NOT_FOUND);
 
     private final String message;
 

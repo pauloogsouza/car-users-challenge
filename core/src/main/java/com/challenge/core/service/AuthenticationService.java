@@ -6,6 +6,7 @@ import com.challenge.core.exception.CarUsersException;
 import com.challenge.core.security.TokenUtility;
 import com.challenge.core.security.UserDetailsImpl;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -16,11 +17,14 @@ import java.util.Collections;
 
 @Service
 @RequiredArgsConstructor
+@Log4j2
 public class AuthenticationService {
 
     private final TokenUtility tokenUtility;
 
     private final AuthenticationConfiguration configuration;
+
+    private final UserService userService;
 
     public String authenticate(final LoginDTO dto) {
         try {
@@ -33,8 +37,13 @@ public class AuthenticationService {
 
             UserDetailsImpl impl = ((UserDetailsImpl) authentication.getPrincipal());
 
-            return tokenUtility.generate(impl);
+            String token = tokenUtility.generate(impl);
+
+            userService.updateLastLogin(impl.getId());
+
+            return token;
         } catch (Exception e) {
+            log.error(e.getMessage());
             throw new CarUsersException(EApplicationError.INVALID_USERNAME_PASSWORD);
         }
     }

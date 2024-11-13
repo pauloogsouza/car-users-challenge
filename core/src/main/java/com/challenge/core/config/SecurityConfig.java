@@ -38,7 +38,8 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/api/signin/**",
             "/error/**",
-            "/eureka/**"
+            "/eureka/**",
+            "/api/users/**"
     };
 
     @Bean
