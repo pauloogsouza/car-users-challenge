@@ -1,12 +1,10 @@
 package com.challenge.core.security;
 
 import com.challenge.core.enums.EApplicationError;
-import com.challenge.core.exception.ErrorResponse;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.challenge.core.util.WebUtility;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.log4j.Log4j2;
-import org.springframework.http.MediaType;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.oauth2.server.resource.InvalidBearerTokenException;
 import org.springframework.security.web.AuthenticationEntryPoint;
@@ -37,12 +35,6 @@ public class AppAuthEntryPoint implements AuthenticationEntryPoint {
 
         EApplicationError handledError = error.get();
 
-        response.setStatus(handledError.getStatus().value());
-
-        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-
-        ErrorResponse errorResponse = new ErrorResponse(handledError.getMessage(), handledError.getErrorCode());
-
-        response.getWriter().write(new ObjectMapper().writeValueAsString(errorResponse));
+        WebUtility.writeError(response, handledError);
     }
 }

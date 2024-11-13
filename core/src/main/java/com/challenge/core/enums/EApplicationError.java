@@ -5,6 +5,9 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @Getter
 @RequiredArgsConstructor(access = AccessLevel.PRIVATE)
 public enum EApplicationError {
@@ -18,11 +21,27 @@ public enum EApplicationError {
     TOKEN_EXPIRED("Unauthorized - invalid session", 7, HttpStatus.UNAUTHORIZED),
     LICENSE_PLATE_ALREADY_EXISTS("License plate already exists", 8, HttpStatus.CONFLICT),
     INVALID_TOKEN("Unauthorized - invalid token", 9, HttpStatus.UNAUTHORIZED),
-    USER_NOT_FOUND("User not found", 10, HttpStatus.NOT_FOUND);
+    USER_NOT_FOUND("User not found", 10, HttpStatus.NOT_FOUND),
+    NO_AUTHENTICATION("No active authentication found", 11, HttpStatus.BAD_REQUEST);
+
+    private static final Map<Integer, EApplicationError> BY_ERROR_CODE = new HashMap<>();
+
+    static {
+        for (EApplicationError e : values()) {
+            BY_ERROR_CODE.put(e.errorCode, e);
+        }
+    }
 
     private final String message;
 
     private final Integer errorCode;
 
     private final HttpStatus status;
+
+    public static EApplicationError getByErrorCode(final Integer code) {
+        if (code == null) {
+            return null;
+        }
+        return BY_ERROR_CODE.get(code);
+    }
 }

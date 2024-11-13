@@ -1,15 +1,20 @@
 package com.challenge.core.config;
 
 import com.challenge.core.security.AppAuthEntryPoint;
+import com.challenge.core.security.JWTAuthorizationFilter;
 import com.nimbusds.jose.jwk.JWKSet;
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
@@ -23,6 +28,7 @@ import java.security.interfaces.RSAPublicKey;
 
 @Configuration
 @EnableWebSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
     @Value("${jwt.public.key}")
@@ -30,6 +36,10 @@ public class SecurityConfig {
 
     @Value("${jwt.private.key}")
     private RSAPrivateKey privateKey;
+
+    private final UserDetailsService details;
+
+    private final AuthenticationConfiguration configuration;
 
     private static final String[] IGNORED_ROUTES = {
             "/webjars/**",
@@ -51,6 +61,8 @@ public class SecurityConfig {
                         .authenticated())
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
+                .addFilter(authorizationFilter())
+                .exceptionHandling(Customizer.withDefaults())
                 .oauth2ResourceServer(it -> it
                         .jwt(jwt -> jwt.decoder(jwtDecoder()))
                         .authenticationEntryPoint(new AppAuthEntryPoint()))
@@ -72,5 +84,10 @@ public class SecurityConfig {
         var rsaKey = new RSAKey.Builder(this.publicKey).privateKey(this.privateKey).build();
         var jwkSource = new ImmutableJWKSet<>(new JWKSet(rsaKey));
         return new NimbusJwtEncoder(jwkSource);
+    }
+
+    @Bean
+    public JWTAuthorizationFilter authorizationFilter() throws Exception {
+        return new JWTAuthorizationFilter(configuration.getAuthenticationManager(), details);
     }
 }

@@ -14,6 +14,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -55,6 +56,9 @@ public class User implements Serializable {
     @Column(name = "_last_login")
     private LocalDateTime lastLogin;
 
+    @Column(name = "_hash", nullable = false)
+    private String hash;
+
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<Car> cars = new ArrayList<>();
@@ -70,6 +74,7 @@ public class User implements Serializable {
         this.phone = that.phone;
         this.createdAt = that.createdAt;
         this.lastLogin = that.lastLogin;
+        this.hash = that.hash;
         this.cars = that.cars;
     }
 
@@ -95,6 +100,11 @@ public class User implements Serializable {
 
     @PrePersist
     private void prePersist() {
-        this.createdAt = LocalDateTime.now();
+        if (this.createdAt == null) {
+            this.createdAt = LocalDateTime.now();
+        }
+        if (this.hash == null) {
+            this.hash = UUID.randomUUID().toString();
+        }
     }
 }

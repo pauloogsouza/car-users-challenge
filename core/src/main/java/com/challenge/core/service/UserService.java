@@ -10,6 +10,7 @@ import com.challenge.core.exception.CarUsersException;
 import com.challenge.core.mapper.UserMapper;
 import com.challenge.core.repository.UserRepository;
 import com.challenge.core.security.UserDetailsImpl;
+import com.challenge.core.util.AuthUtility;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -103,5 +104,15 @@ public class UserService implements UserDetailsService {
         User toUpdate = mapper.fullUpdate(dto, current);
 
         return mapper.toDTO(repository.save(toUpdate));
+    }
+
+    @Transactional(readOnly = true)
+    public UserDTO getLoggedUser() {
+        UserDetailsImpl loggedUser = AuthUtility.getLoggedUser();
+
+        User entity = repository.findById(loggedUser.getId())
+                .orElseThrow(() -> new CarUsersException(EApplicationError.USER_NOT_FOUND));
+
+        return mapper.toDTO(entity);
     }
 }
