@@ -1,0 +1,42 @@
+version: "3.9"
+
+x-net: &net
+  networks:
+    - challenge-subnet
+
+x-env:
+  common: &common
+    API_GATEWAY_URL: http://localhost:8080
+    EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eureka:password@service-discovery:8080/eureka"
+    SERVER_PORT: "8080"
+
+services:
+  core:
+    image: registry.gitlab.com/pogsz/car-users-challenge/core:1.0.0-SNAPSHOT
+    <<: *net
+    environment:
+      <<: *common
+    depends_on:
+      - service-discovery
+      - rabbitmq
+
+  gateway:
+    image: registry.gitlab.com/pogsz/car-users-challenge/gateway:1.0.0-SNAPSHOT
+    <<: *net
+    ports:
+      - "8080:8080"
+    environment:
+      <<: *common
+      DISCOVERY_SERVICE_URI: "http://service-discovery:8080"
+    depends_on:
+      - service-discovery
+
+  service-discovery:
+    image: registry.gitlab.com/pogsz/car-users-challenge/service-discovery:1.0.0-SNAPSHOT
+    <<: *net
+    environment:
+      <<: *common
+
+networks:
+  challenge-subnet:
+    external: true
