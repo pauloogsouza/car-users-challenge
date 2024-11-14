@@ -39,8 +39,8 @@ public class UserService implements UserDetailsService {
     }
 
     @Transactional(readOnly = true)
-    public List<UserDTO> findAll() {
-        return mapper.toDTOs(repository.findAll());
+    public List<UserDTO> findAllOrdered() {
+        return mapper.toDTOs(repository.findAllOrdered());
     }
 
     @Transactional(readOnly = true)

@@ -38,12 +38,14 @@ public class CarService {
         return mapper.toDTOs(cars);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public CarDTO findByIdForLoggedUser(final Long id) {
         var loggedUser = AuthUtility.getLoggedUser();
 
         var car = repository.findByIdAndUserId(id, loggedUser.getId())
                 .orElseThrow(() -> new CarUsersException(EApplicationError.CAR_NOT_FOUND));
+
+        car.setUses(car.getUses() + 1);
 
         return mapper.toDTO(car);
     }

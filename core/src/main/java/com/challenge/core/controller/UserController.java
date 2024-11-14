@@ -33,7 +33,7 @@ public class UserController {
             operationId = "find-all"
     )
     public ResponseEntity<List<UserDTO>> findAll() {
-        return ResponseEntity.ok(service.findAll());
+        return ResponseEntity.ok(service.findAllOrdered());
     }
 
     @GetMapping(path = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)

@@ -61,6 +61,7 @@ public class User implements Serializable {
 
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
+    @OrderBy("uses DESC, model ASC")
     private List<Car> cars = new ArrayList<>();
 
     public User(User that) {

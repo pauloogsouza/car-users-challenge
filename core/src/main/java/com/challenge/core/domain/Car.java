@@ -39,6 +39,9 @@ public class Car implements Serializable {
     @JsonBackReference
     private User user;
 
+    @Column(name = "_uses", nullable = false)
+    private Long uses;
+
     @Override
     public final boolean equals(Object o) {
         if (this == o) return true;
@@ -57,5 +60,12 @@ public class Car implements Serializable {
     public final int hashCode() {
         return this instanceof HibernateProxy p ?
                 p.getHibernateLazyInitializer().getPersistentClass().hashCode() : getClass().hashCode();
+    }
+
+    @PrePersist
+    private void prePersist() {
+        if (this.uses == null) {
+            this.uses = 0L;
+        }
     }
 }

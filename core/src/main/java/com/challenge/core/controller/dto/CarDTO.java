@@ -7,6 +7,6 @@ import java.io.Serializable;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
-public record CarDTO(Long id, Integer year, String licensePlate, String model, String color) implements Serializable {
+public record CarDTO(Long id, Integer year, String licensePlate, String model, String color, Long uses) implements Serializable {
 
 }
