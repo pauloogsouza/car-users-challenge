@@ -22,7 +22,8 @@ public enum EApplicationError {
     LICENSE_PLATE_ALREADY_EXISTS("License plate already exists", 8, HttpStatus.CONFLICT),
     INVALID_TOKEN("Unauthorized - invalid token", 9, HttpStatus.UNAUTHORIZED),
     USER_NOT_FOUND("User not found", 10, HttpStatus.NOT_FOUND),
-    NO_AUTHENTICATION("No active authentication found", 11, HttpStatus.BAD_REQUEST);
+    NO_AUTHENTICATION("No active authentication found", 11, HttpStatus.BAD_REQUEST),
+    CAR_NOT_FOUND("Car not found", 12, HttpStatus.NOT_FOUND);
 
     private static final Map<Integer, EApplicationError> BY_ERROR_CODE = new HashMap<>();
 
