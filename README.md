@@ -15,6 +15,10 @@ API RESTful de criação de usuários e carros com login.
 * [Acessando a Aplicação](#acessando-a-aplicação)
 * [Estórias de Usuário](#estórias-de-usuário)
 * [Solução](#solução)
+  * [Estrutura](#estrutura)
+  * [Segurança](#segurança)
+  * [Documentação](#documentação)
+  * [Decisões Técnicas](#decisões-técnicas)
 * [Licença](#licença)
 
 ## Introdução
@@ -142,7 +146,62 @@ e seus respectivos carros.
    para acessar determinados serviços.
 
 ## Solução
-**TODO**
+Nesta seção se encontra todas as justificativas e defesas técnicas adotadas.
+
+### Estrutura
+**Java 21**: Foi utilizado o Java 21 devido ser a última LTS e conter suporte a recursos modernos utilizados
+no projeto, como Records e Pattern Matching.
+
+**Microsserviços**: O projeto é baseado fortemente em microsserviços, com gateway, service-discovery (Eureka) 
+e o core da aplicação, onde está toda a regra de negócio e parte relativa à segurança/autenticação.
+
+**Gateway**: Foi utilizado o Spring Cloud Gateway de modo que a aplicação contenha um ponto único de acesso
+e o tráfego seja balanceado.
+
+**Service-Discovery**: A aplicação conta com o Eureka como service-discovery, isso permite que os microsserviços se 
+registrem automaticamente no Eureka Server e localizem uns aos outros sem necessidade de configuração manual de 
+endereços.
+
+**GitLab CI/CD**: A integração contínua e a entrega contínua (CI/CD) foram implementadas utilizando GitLab CI/CD, 
+garantindo que os builds, testes e deploys sejam automatizados. Cada commit e merge request dispara pipelines de testes 
+e builds, garantindo que o código seja validado antes de ser implantado.
+
+**MapStruct**: Foi utilizado para evitar código boiler-plate, ficando a responsabilidade de mapeamento das entidades
+para os DTOs e vice-versa por parte da biblioteca.
+
+### Segurança
+A segurança foi configurada utilizando Spring Security com JWT para autenticação. O sistema é stateless, de modo
+que não é armazenado seção, sendo o token validado a cada request.
+Toda regra de negócio relativo a segurança se encontra no módulo **core**.
+
+### Documentação
+A documentação da API foi implementada utilizando Springdoc OpenAPI para gerar a documentação Swagger automaticamente. 
+A configuração de Swagger é feita de forma simples e, ao acessar o endpoint /swagger-ui/index.html, é possível 
+visualizar e testar todos os endpoints da API.
+
+### Decisões Técnicas
+- **Arquitetura de Microsserviços**: A divisão do sistema em microsserviços permite uma maior flexibilidade, 
+escalabilidade e manutenção, facilitando a introdução de novos serviços sem impactar o sistema como um todo.
+
+
+- **Service Discovery e Gateway**: O uso do Eureka e Spring Cloud Gateway oferece uma solução robusta para a descoberta 
+e roteamento dinâmico de serviços, além de centralizar a autenticação e autorizações.
+
+
+- **Java 21**: A utilização de Java 21 garante acesso às novas funcionalidades da linguagem e ao suporte prolongado, 
+contribuindo para a performance e estabilidade do sistema.
+
+
+- **Swagger (Documentação Online)**: A integração do Springdoc OpenAPI com Swagger garante que a documentação da API 
+seja sempre atualizada automaticamente, facilitando a visualização dos endpoints da aplicação e a realização de testes.
+
+
+- **MapStruct**: A utilização do MapStruct como ferramenta de mapeamento entre entidades e DTOs melhora o desempenho, 
+a manutenção e reduz erros na transformação de dados.
+
+
+- **Spring 3**: Foi escolhido utilizar a versão mais atual disponível do Spring Boot (3.0), de modo que o projeto
+seja contemplado com tudo que há de mais moderno no framework.
 
 ## Licença
 Todos os arquivos neste repositório são disponibilizados sob a [Licença Apache Versão 2.0].  
