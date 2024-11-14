@@ -1,6 +1,7 @@
 package com.challenge.core.service;
 
 import com.challenge.core.controller.dto.LoginDTO;
+import com.challenge.core.controller.dto.TokenDTO;
 import com.challenge.core.enums.EApplicationError;
 import com.challenge.core.exception.CarUsersException;
 import com.challenge.core.security.TokenUtility;
@@ -26,7 +27,7 @@ public class AuthenticationService {
 
     private final UserService userService;
 
-    public String authenticate(final LoginDTO dto) {
+    public TokenDTO authenticate(final LoginDTO dto) {
         try {
             UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(dto.getLogin(),
                 dto.getPassword(), Collections.emptyList());
@@ -37,7 +38,7 @@ public class AuthenticationService {
 
             UserDetailsImpl impl = ((UserDetailsImpl) authentication.getPrincipal());
 
-            String token = tokenUtility.generate(impl);
+            TokenDTO token = tokenUtility.generate(impl);
 
             userService.updateLastLogin(impl.getId());
 

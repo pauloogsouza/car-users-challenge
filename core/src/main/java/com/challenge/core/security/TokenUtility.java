@@ -1,7 +1,9 @@
 package com.challenge.core.security;
 
+import com.challenge.core.controller.dto.TokenDTO;
 import com.challenge.core.enums.EApplicationError;
 import com.challenge.core.exception.CarUsersException;
+import com.challenge.core.mapper.TokenMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.apache.commons.lang3.StringUtils;
@@ -21,10 +23,12 @@ public class TokenUtility {
 
     private final JwtDecoder decoder;
 
+    private final TokenMapper mapper;
+
     @Value("${jwt.expiry.duration}")
     private Duration expiryTime;
 
-    public String generate(final UserDetailsImpl impl) {
+    public TokenDTO generate(final UserDetailsImpl impl) {
         var currentInstant = Instant.now();
 
         JwtClaimsSet claims = JwtClaimsSet.builder()
@@ -40,7 +44,7 @@ public class TokenUtility {
                 .claim("hash", impl.getHash())
                 .build();
 
-        return encoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
+        return mapper.toDTO(encoder.encode(JwtEncoderParameters.from(claims)));
     }
 
     public Jwt decode(final String token) {
