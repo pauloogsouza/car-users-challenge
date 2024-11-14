@@ -14,7 +14,7 @@ public interface CarRepository extends JpaRepository<Car, Long> {
 
     boolean existsByLicensePlateIgnoreCase(String plate);
 
-    List<Car> findAllByUserId(Long userId);
+    List<Car> findAllByUserIdOrderByUsesDescModelAsc(Long userId);
 
     void deleteByIdAndUserId(Long id, Long userId);
 

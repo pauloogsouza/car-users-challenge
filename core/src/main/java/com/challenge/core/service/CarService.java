@@ -33,7 +33,7 @@ public class CarService {
     public List<CarDTO> findAllByLoggedUser() {
         var loggedUser = AuthUtility.getLoggedUser();
 
-        var cars = repository.findAllByUserId(loggedUser.getId());
+        var cars = repository.findAllByUserIdOrderByUsesDescModelAsc(loggedUser.getId());
 
         return mapper.toDTOs(cars);
     }
